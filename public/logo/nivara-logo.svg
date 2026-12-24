@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Nivara Hospital logo">
+  <!-- Top cyan arm -->
+  <path d="M33.5 2H66.5V50L33.5 33.5V2Z" fill="#2AEEEC" />
+  <!-- Bottom sky-cyan arm -->
+  <path d="M33.5 50L66.5 66.5V98H33.5V50Z" fill="#16BEFD" />
+  <!-- Main horizontal folded N-ribbon -->
+  <path d="M2 33.5H33.5L66.5 50V33.5H98V66.5H66.5L33.5 50V66.5H2V33.5Z" fill="#007ECD" />
+  <!-- Upper-right tucked fold shadow -->
+  <path d="M66.5 33.5H83L66.5 50V33.5Z" fill="#015EC9" />
+  <!-- Lower-left tucked fold shadow -->
+  <path d="M17 66.5L33.5 50V66.5H17Z" fill="#015EC9" />
+</svg>

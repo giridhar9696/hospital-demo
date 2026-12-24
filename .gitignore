@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Local environment files
+.env
+.env*.local
+
+# Local runtime demo store & logs
+/data/
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
