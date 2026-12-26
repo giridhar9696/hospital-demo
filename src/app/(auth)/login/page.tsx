@@ -62,7 +62,7 @@ export default function LoginPage() {
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-[32px] font-light text-navy tracking-[-0.02em] mb-2">
-          Sign in to Nivara
+          Sign in to Nivarana
         </h1>
         <p className="text-[14.5px] text-ink-muted">
           Access your upcoming appointments, diagnostic reports, or administration console.
@@ -95,7 +95,7 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="patient@nivarahospital.example"
+            placeholder="patient@nivaranahospital.example"
             className="w-full h-11 px-3.5 border border-hairline-strong rounded-[4px] text-[15px]"
           />
         </div>

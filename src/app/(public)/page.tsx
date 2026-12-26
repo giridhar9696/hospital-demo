@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, PhoneCall, Clock, MapPin } from "lucide-react";
 import {
@@ -86,7 +86,7 @@ export default function HomePage() {
         >
           <Image
             src="/images/hero-atrium.jpg"
-            alt="Nivara Hospital main architectural atrium in morning daylight"
+            alt="Nivarana Hospital main architectural atrium in morning daylight"
             fill
             priority
             sizes="100vw"
@@ -154,7 +154,7 @@ export default function HomePage() {
             <div className="photo-frame relative aspect-[4/3] bg-hairline rounded-[4px]">
               <Image
                 src="/images/about-campus.jpg"
-                alt="Nivara Hospital limestone and glass campus exterior"
+                alt="Nivarana Hospital limestone and glass campus exterior"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -332,7 +332,7 @@ export default function HomePage() {
         <div className="nivara-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5 lg:sticky lg:top-[112px] lg:self-start space-y-5">
             <h2 className="font-display text-[32px] md:text-[42px] font-light leading-[1.14] tracking-[-0.024em] text-white">
-              Why families choose Nivara for routine and acute care.
+              Why families choose Nivarana for routine and acute care.
             </h2>
             <p className="text-[15.5px] text-white/75 leading-relaxed max-w-md">
               We designed the physical building and the digital scheduling system together around shorter waits, clearer explanations, and dependable clinical follow-through.

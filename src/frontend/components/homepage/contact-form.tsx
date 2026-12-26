@@ -46,7 +46,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         <CheckCircle2 className="w-6 h-6 text-teal" />
         <h3 className="font-display text-[20px] font-medium text-navy">Enquiry received</h3>
         <p className="text-[15px] text-ink leading-relaxed">
-          Thank you for reaching out to Nivara Hospital. Our patient relations desk typically responds within one business day.
+          Thank you for reaching out to Nivarana Hospital. Our patient relations desk typically responds within one business day.
         </p>
         <Button variant="secondary" size="sm" onClick={() => setStatus("idle")} className="mt-2">
           Send another message

@@ -127,7 +127,7 @@ export function PublicNavbar({
         </nav>
 
         {/* Actions */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <Link
             href="/emergency"
             className="hidden xl:inline-flex text-[13.5px] font-medium text-[#8E2A2A] hover:underline underline-offset-4 px-2 whitespace-nowrap"
@@ -159,7 +159,7 @@ export function PublicNavbar({
         </div>
 
         {/* Mobile menu trigger */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <Link
             href="/book-appointment"
             className={buttonVariants({ variant: "primary", size: "sm" })}

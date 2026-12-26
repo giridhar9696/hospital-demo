@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Exact vector SVG recreation of the Nivara folded-ribbon N-cross logo mark.
+ * Exact vector SVG recreation of the Nivarana folded-ribbon N-cross logo mark.
  */
 export function NivaraLogoMark({
   className,
@@ -64,7 +64,7 @@ export function NivaraLogo({
             isLight ? "text-white" : "text-navy"
           )}
         >
-          Nivara
+          Nivarana
         </span>
         {!compact && (
           <span

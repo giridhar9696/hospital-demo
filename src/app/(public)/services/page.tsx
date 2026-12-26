@@ -17,7 +17,7 @@ export default function ServicesPage() {
             Clinical infrastructure built for calm, accurate treatment.
           </InkBrushHeading>
           <p className="text-[16px] text-ink leading-[1.65]">
-            Explore Nivara&apos;s outpatient clinics, private recovery suites, modular operating theatres, automated pathology lab, imaging suites, and 24-hour emergency services.
+            Explore Nivarana&apos;s outpatient clinics, private recovery suites, modular operating theatres, automated pathology lab, imaging suites, and 24-hour emergency services.
           </p>
         </div>
       </section>

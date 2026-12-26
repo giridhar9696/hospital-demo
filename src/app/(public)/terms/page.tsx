@@ -8,7 +8,7 @@ export default function TermsPage() {
       <div className="nivara-container max-w-3xl bg-white border border-hairline rounded-[4px] p-8 md:p-14 space-y-6">
         <InkBrushHeading tone="dark" size="page">Terms & Conditions</InkBrushHeading>
         <p className="text-[15px] text-ink leading-relaxed">
-          Nivara Hospital website content, doctor profiles, health packages, diagnostic reports, and testimonials displayed in this version are fictional illustrative data prepared for demonstration purposes.
+          Nivarana Hospital website content, doctor profiles, health packages, diagnostic reports, and testimonials displayed in this version are fictional illustrative data prepared for demonstration purposes.
         </p>
         <h2 className="font-display text-[20px] font-medium text-navy pt-2">Appointments & Cancellation</h2>
         <p className="text-[15px] text-ink leading-relaxed">

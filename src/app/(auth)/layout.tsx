@@ -20,7 +20,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="hidden lg:block lg:col-span-6 xl:col-span-7 relative bg-navy">
         <Image
           src="/images/hero-atrium.jpg"
-          alt="Nivara Hospital main atrium"
+          alt="Nivarana Hospital main atrium"
           fill
           priority
           className="object-cover"

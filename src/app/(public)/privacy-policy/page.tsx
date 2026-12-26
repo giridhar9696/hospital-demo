@@ -8,7 +8,7 @@ export default function PrivacyPolicyPage() {
       <div className="nivara-container max-w-3xl bg-white border border-hairline rounded-[4px] p-8 md:p-14 space-y-6">
         <InkBrushHeading tone="dark" size="page">Privacy Policy</InkBrushHeading>
         <p className="text-[15px] text-ink leading-relaxed">
-          This application is a portfolio demonstration for Nivara Hospital. Do not submit real protected health information, government identifiers, or live payment card details.
+          This application is a portfolio demonstration for Nivarana Hospital. Do not submit real protected health information, government identifiers, or live payment card details.
         </p>
         <h2 className="font-display text-[20px] font-medium text-navy pt-2">Data Architecture (Production Target)</h2>
         <p className="text-[15px] text-ink leading-relaxed">

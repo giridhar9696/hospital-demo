@@ -57,7 +57,7 @@ export function BeamState({
 }
 
 export function BeamLoadingPanel({
-  label = "Loading Nivara Hospital…",
+  label = "Loading Nivarana Hospital…",
   sublabel = "Preparing clinical records and live schedules",
   dark = false,
 }: {

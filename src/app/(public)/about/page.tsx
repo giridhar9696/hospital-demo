@@ -5,7 +5,7 @@ import { getDoctors, getSettings } from "@/backend/data/store";
 import { buttonVariants } from "@/frontend/components/common/button";
 import { InkBrushHeading } from "@/frontend/components/common/ink-brush-heading";
 
-export const metadata = { title: "About Nivara Hospital" };
+export const metadata = { title: "About Nivarana Hospital" };
 
 export default function AboutPage() {
   const settings = getSettings();
@@ -35,7 +35,7 @@ export default function AboutPage() {
             <div className="relative aspect-[4/3] rounded-[4px] overflow-hidden bg-hairline">
               <Image
                 src="/images/about-campus.jpg"
-                alt="Nivara Hospital campus exterior"
+                alt="Nivarana Hospital campus exterior"
                 fill
                 priority
                 sizes="(min-width: 1024px) 50vw, 100vw"
@@ -107,7 +107,7 @@ export default function AboutPage() {
               Quality standards and clinical governance
             </h2>
             <p className="text-[15px] text-ink max-w-2xl">
-              Nivara Hospital follows strict infection-control architecture, sterile central supply corridors, and role-based record access across every care wing.
+              Nivarana Hospital follows strict infection-control architecture, sterile central supply corridors, and role-based record access across every care wing.
             </p>
           </div>
           <Link href="/book-appointment" className={buttonVariants({ variant: "primary", size: "lg" })}>

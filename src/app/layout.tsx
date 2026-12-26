@@ -1,23 +1,23 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import "@/frontend/styles/globals.css";
 import { LiquidGlassPointerTracker } from "@/frontend/components/common/liquid-glass-tracker";
 
 export const metadata: Metadata = {
   title: {
-    default: "Nivara Hospital — Multi-Specialty Healthcare in Bengaluru",
-    template: "%s · Nivara Hospital",
+    default: "Nivarana Hospital — Multi-Specialty Healthcare in Bengaluru",
+    template: "%s · Nivarana Hospital",
   },
   description:
-    "Nivara Hospital combines 12 medical departments, 18 senior consultants, modular surgical suites, and 24/7 emergency care in Indiranagar, Bengaluru.",
+    "Nivarana Hospital combines 12 medical departments, 18 senior consultants, modular surgical suites, and 24/7 emergency care in Indiranagar, Bengaluru.",
   keywords: [
-    "Nivara Hospital",
+    "Nivarana Hospital",
     "multi-specialty hospital Bengaluru",
     "book doctor appointment online",
     "cardiology neurology orthopedics",
     "preventive health packages India",
   ],
   openGraph: {
-    title: "Nivara Hospital — Multi-Specialty Healthcare",
+    title: "Nivarana Hospital — Multi-Specialty Healthcare",
     description: "Healthcare with Compassion. Excellence in Every Step.",
     type: "website",
     locale: "en_IN",

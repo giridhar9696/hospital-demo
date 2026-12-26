@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
       appointment_id: body.appointment_id || undefined,
       title: String(body.title),
       category: body.category as ReportCategory,
-      doctor_name: String(body.doctor_name || "Nivara Diagnostics"),
+      doctor_name: String(body.doctor_name || "Nivarana Diagnostics"),
       report_date: String(body.report_date || new Date().toISOString().slice(0, 10)),
       summary: String(body.summary || "Illustrative diagnostic summary uploaded via admin console."),
       findings: [

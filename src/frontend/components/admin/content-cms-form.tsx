@@ -65,7 +65,7 @@ export function ContentCmsForm({ initial }: { initial: HospitalSettings }) {
         <textarea rows={2} required value={form.hero_subheadline} onChange={(e) => setForm({ ...form, hero_subheadline: e.target.value })} className="w-full p-3 border border-hairline-strong rounded-[4px] text-[14px]" />
       </div>
       <div>
-        <label className="block text-[12.5px] font-medium text-ink-muted mb-1">About Nivara introduction</label>
+        <label className="block text-[12.5px] font-medium text-ink-muted mb-1">About Nivarana introduction</label>
         <textarea rows={3} required value={form.about_intro} onChange={(e) => setForm({ ...form, about_intro: e.target.value })} className="w-full p-3 border border-hairline-strong rounded-[4px] text-[14px]" />
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

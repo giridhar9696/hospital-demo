@@ -33,7 +33,7 @@ export function PublicFooter({
               Hospital
             </h3>
             <ul className="space-y-2.5 text-[14px] text-white/80">
-              <li><Link href="/about" className="hover:text-white transition-colors">About Nivara</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">About Nivarana</Link></li>
               <li><Link href="/doctors" className="hover:text-white transition-colors">Doctors</Link></li>
               <li><Link href="/services" className="hover:text-white transition-colors">Services & Facilities</Link></li>
               <li><Link href="/health-packages" className="hover:text-white transition-colors">Health Packages</Link></li>
