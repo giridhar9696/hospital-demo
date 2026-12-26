@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowRight, LogOut } from "lucide-react";
 import { NivaraLogo } from "@/frontend/components/common/nivara-logo";
 import { buttonVariants } from "@/frontend/components/common/button";
 import { cn } from "@/lib/utils";
@@ -19,8 +19,21 @@ export function PublicNavbar({
   user: SessionUser | null;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [deptMenuOpen, setDeptMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleSignOut() {
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      router.push("/login");
+      router.refresh();
+    } finally {
+      setSigningOut(false);
+    }
+  }
 
   const navLinks = [
     { href: "/about", label: "About" },
@@ -150,22 +163,45 @@ export function PublicNavbar({
                 : "Admin console"
               : "Sign in"}
           </Link>
-          <Link
-            href="/book-appointment"
-            className={buttonVariants({ variant: "primary", size: "md" })}
-          >
-            Book appointment
-          </Link>
+          {user ? (
+            <button
+              type="button"
+              disabled={signingOut}
+              onClick={handleSignOut}
+              className={buttonVariants({ variant: "primary", size: "md" })}
+            >
+              <LogOut className="w-4 h-4" />
+              {signingOut ? "Signing out..." : "Sign out"}
+            </button>
+          ) : (
+            <Link
+              href="/book-appointment"
+              className={buttonVariants({ variant: "primary", size: "md" })}
+            >
+              Book appointment
+            </Link>
+          )}
         </div>
 
         {/* Mobile menu trigger */}
         <div className="flex lg:hidden items-center gap-2">
-          <Link
-            href="/book-appointment"
-            className={buttonVariants({ variant: "primary", size: "sm" })}
-          >
-            Book
-          </Link>
+          {user ? (
+            <button
+              type="button"
+              disabled={signingOut}
+              onClick={handleSignOut}
+              className={buttonVariants({ variant: "primary", size: "sm" })}
+            >
+              Sign out
+            </button>
+          ) : (
+            <Link
+              href="/book-appointment"
+              className={buttonVariants({ variant: "primary", size: "sm" })}
+            >
+              Book
+            </Link>
+          )}
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}

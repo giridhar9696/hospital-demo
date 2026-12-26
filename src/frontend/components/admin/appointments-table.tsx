@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Appointment, AppointmentStatus } from "@/types";
 import { formatDate, formatINR, formatTime12h } from "@/lib/utils";
@@ -8,11 +8,31 @@ import { StatusBadge } from "@/frontend/components/common/status-badge";
 
 export function AppointmentsTable({ initial }: { initial: Appointment[] }) {
   const router = useRouter();
+  const [appointments, setAppointments] = useState<Appointment[]>(initial);
   const [filter, setFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  const visible = initial.filter((a) => {
+  useEffect(() => {
+    setAppointments(initial);
+  }, [initial]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/appointments", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.appointments)) {
+          setAppointments(data.appointments);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const visible = appointments.filter((a) => {
     if (filter !== "all" && a.status !== filter) return false;
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -33,7 +53,12 @@ export function AppointmentsTable({ initial }: { initial: Appointment[] }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status }),
       });
-      if (res.ok) router.refresh();
+      if (res.ok) {
+        setAppointments((prev) =>
+          prev.map((item) => (item.id === id ? { ...item, status } : item))
+        );
+        router.refresh();
+      }
     } finally {
       setBusyId(null);
     }

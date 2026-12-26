@@ -4,6 +4,8 @@ import { formatDate, formatINR, formatTime12h } from "@/lib/utils";
 import { StatusBadge } from "@/frontend/components/common/status-badge";
 import { AdminCharts } from "@/frontend/components/admin/admin-charts";
 
+export const dynamic = "force-dynamic";
+
 export default function AdminDashboardPage() {
   const store = getStore();
   const totalRevenue = store.payments

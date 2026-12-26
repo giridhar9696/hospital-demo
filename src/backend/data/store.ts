@@ -25,36 +25,49 @@ import { generateTimeSlots, slugify } from "@/lib/utils";
 const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "nivara-demo.json");
 
-let memoryCache: NivaraStore | null = null;
+const globalForStore = globalThis as unknown as {
+  __nivaranaStore?: NivaraStore;
+  __nivaranaStoreMtime?: number;
+};
 
 function ensureStore(): NivaraStore {
-  if (memoryCache) return memoryCache;
-
   try {
     if (fs.existsSync(DATA_FILE)) {
+      const stat = fs.statSync(DATA_FILE);
+      if (
+        globalForStore.__nivaranaStore &&
+        globalForStore.__nivaranaStoreMtime === stat.mtimeMs
+      ) {
+        return globalForStore.__nivaranaStore;
+      }
       const raw = fs.readFileSync(DATA_FILE, "utf-8");
-      memoryCache = JSON.parse(raw) as NivaraStore;
-      return memoryCache;
+      const parsed = JSON.parse(raw) as NivaraStore;
+      globalForStore.__nivaranaStore = parsed;
+      globalForStore.__nivaranaStoreMtime = stat.mtimeMs;
+      return parsed;
     }
   } catch {
-    // Fallback to clean seed if file is unreadable
+    // Fallback to in-memory or clean seed if file is unreadable
   }
 
+  if (globalForStore.__nivaranaStore) return globalForStore.__nivaranaStore;
+
   const seeded = createInitialSeed();
-  memoryCache = seeded;
+  globalForStore.__nivaranaStore = seeded;
   persistStore(seeded);
   return seeded;
 }
 
 function persistStore(store: NivaraStore) {
-  memoryCache = store;
+  globalForStore.__nivaranaStore = store;
   try {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
     fs.writeFileSync(DATA_FILE, JSON.stringify(store, null, 2), "utf-8");
+    globalForStore.__nivaranaStoreMtime = fs.statSync(DATA_FILE).mtimeMs;
   } catch {
-    // Read-only filesystem (e.g. serverless production) safely keeps memoryCache
+    // Read-only filesystem (e.g. serverless production) safely keeps globalThis cache
   }
 }
 

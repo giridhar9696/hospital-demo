@@ -111,17 +111,17 @@ export function PortalShell({
               {user.role.replace(/_/g, " ")}
             </p>
           </div>
-          <div className="flex items-center justify-between gap-2 px-2">
+          <div className="flex items-center gap-2 px-1">
             <Link
               href="/"
-              className="text-[12.5px] text-white/70 hover:text-white inline-flex items-center gap-1"
+              className="flex-1 h-9 px-3 rounded-[4px] border border-white/20 bg-white/[0.06] hover:bg-white/[0.14] text-[12.5px] font-medium text-white/90 hover:text-white inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               Public site <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="text-[12.5px] text-gold hover:text-white inline-flex items-center gap-1 cursor-pointer"
+              className="flex-1 h-9 px-3 rounded-[4px] border border-gold/40 bg-gold/15 hover:bg-gold/25 text-[12.5px] font-medium text-gold hover:text-white inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" /> Sign out
             </button>

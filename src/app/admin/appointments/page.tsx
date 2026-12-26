@@ -1,6 +1,8 @@
 import { getStore } from "@/backend/data/store";
 import { AppointmentsTable } from "@/frontend/components/admin/appointments-table";
 
+export const dynamic = "force-dynamic";
+
 export default function AdminAppointmentsPage() {
   const appointments = getStore().appointments;
   return (
