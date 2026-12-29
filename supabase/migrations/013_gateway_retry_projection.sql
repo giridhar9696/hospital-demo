@@ -27,4 +27,3 @@ begin
  insert into private.gateway_events(id,payload,result) values(p_event_id,p_entity,result);
  return result;
 end $$;
-

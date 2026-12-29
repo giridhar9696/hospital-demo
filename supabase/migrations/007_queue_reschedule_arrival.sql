@@ -58,4 +58,3 @@ begin
  values(v.id,v.doctor_id,actor,p_action,trim(coalesce(p_reason,'')),to_jsonb(prior),to_jsonb(v));
  return v;
 end $$;
-

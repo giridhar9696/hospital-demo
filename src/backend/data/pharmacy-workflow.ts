@@ -60,4 +60,3 @@ export function commandPharmacy(s:NivaraStore,c:PharmacyCommand,u:SessionUser,to
  }
  const result={id};s.pharmacy_requests.push({id:c.request_id,actor_id:u.id,payload,result});s.audit_logs.unshift({id:crypto.randomUUID(),actor_name:u.full_name,actor_role:u.role,action:c.action,entity_type:'pharmacy',entity_ref:id,created_at:now});return result;
 }
-

@@ -17,4 +17,3 @@ test('HMS HTTP: pharmacy races/retries, OP/IP identity, nursing, financial closu
  for(const path of [`/inpatient/${e.id}/statement?entry=${deposit.id}`,`/inpatient/${e.id}/statement?bill=${final.id}`]){const document=await request(path,undefined,billing);assert.equal(document.status,200);assert.ok(!(await document.text()).includes(diagnosis));assert.equal((await request(path,undefined,nurse)).status,404);}
  const summary=await request(`/inpatient/${e.id}/summary`,undefined,doctor);assert.equal(summary.status,200);assert.ok((await summary.text()).includes(diagnosis));assert.equal((await request(`/inpatient/${e.id}/summary`,undefined,admin)).status,404);for(const [route,who]of [['/inpatient',nurse],['/inpatient',billing],['/pharmacy',pharmacist]])assert.equal((await request(route,undefined,who)).status,200);
 });
-

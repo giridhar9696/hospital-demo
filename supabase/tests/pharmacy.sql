@@ -54,5 +54,3 @@ do $$ begin
  begin update public.prescriptions set data='{}';raise exception using errcode='XX000',message='Mutable signed prescription';exception when sqlstate 'P0001' then null;end;
 end $$;
 rollback;
-
-

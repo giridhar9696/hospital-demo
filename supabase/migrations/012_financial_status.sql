@@ -72,4 +72,3 @@ begin
  insert into private.billing_requests values(req,(select auth.uid()),p_input,result);
  return result;
 end $$;
-

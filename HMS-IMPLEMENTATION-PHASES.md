@@ -135,4 +135,3 @@ The project currently declares `npm run build` and `npm run lint`, but has no te
 The approved sequence is incremental. Phases 3 and 4 prove the reception-to-doctor handoff before clinical and payment completion. Phase 7 is the operational release gate.
 
 Opening scale, exact clinical template, production configuration, recovery targets and the hospital's procedure for services outside the pilot remain to be confirmed at their named preparation points. These affect sizing and readiness. The agreed pilot scope is unchanged. The approved cancellation and no-show checks make the staff skip and payment-retention rules explicit.
-

@@ -65,5 +65,3 @@ begin
  end if;
  result=jsonb_build_object('id',id);insert into private.lab_requests values(req,actor.id,p_input,result);return result;
 end $$;
-
-

@@ -29,4 +29,3 @@ export function PharmacyDesk({role,initialVisit=''}:{role:string;initialVisit?:s
  {role==='pharmacist'&&<section><h2 className="text-xl font-semibold">Stock movement ledger</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{['Time','Batch','Quantity','Reference / reason','Actor','Prescription'].map(h=><th className="p-2" key={h}>{h}</th>)}</tr></thead><tbody>{ctx?.entries.slice().reverse().map(e=><tr key={e.id}><td className="p-2">{e.created_at}</td><td>{ctx.batches.find(b=>b.id===e.batch_id)?.lot}</td><td>{e.quantity}</td><td>{e.reference} · {e.reason}</td><td>{e.actor_id}</td><td>{e.prescription_id||'Stock only'}</td></tr>)}</tbody></table></div>{!ctx?.entries.length&&<p>No movements recorded.</p>}</section>}
  </div>;
 }
-

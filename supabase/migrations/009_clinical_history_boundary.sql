@@ -21,5 +21,3 @@ begin
   'doctor',(select jsonb_build_object('id',id,'full_name',full_name,'registration_number',registration_number) from public.doctors where id=v.doctor_id),
   'note',current_note->'note','amendments',coalesce(current_note->'amendments','[]'::jsonb),'history',previous);
 end $$;
-
-

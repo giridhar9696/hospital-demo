@@ -22,11 +22,11 @@ The assigned doctor starts consultation from the queue, saves drafts, reviews th
 
 **Nivarana Hospital — Consultation summary**
 
-Patient — Synthetic Patient  
-Patient ID — NVR-TEST-100  
-Date of birth — 1 January 2000  
-Consultation date — 28 December 2026  
-Doctor — Synthetic Doctor, registration TEST-REG  
+Patient — Synthetic Patient\
+Patient ID — NVR-TEST-100\
+Date of birth — 1 January 2000\
+Consultation date — 28 December 2026\
+Doctor — Synthetic Doctor, registration TEST-REG\
 Visit — SYNTHETIC-VISIT
 
 **Patient summary**
@@ -39,7 +39,7 @@ Synthetic follow-up text supplied by the doctor.
 
 **Approved amendment**
 
-Synthetic Doctor · 28 December 2026, 16:00 IST  
+Synthetic Doctor · 28 December 2026, 16:00 IST\
 Synthetic patient-facing clarification. The original summary remains visible.
 
 Approved and finalized by Synthetic Doctor · 28 December 2026, 15:00 IST

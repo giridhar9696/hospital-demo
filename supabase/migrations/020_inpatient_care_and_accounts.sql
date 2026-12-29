@@ -172,4 +172,3 @@ begin
 end $$;
 revoke all on function public.inpatient_read(),public.inpatient_command(jsonb) from public,anon,service_role;
 grant execute on function public.inpatient_read(),public.inpatient_command(jsonb) to authenticated;
-

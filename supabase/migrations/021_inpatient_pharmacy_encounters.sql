@@ -111,4 +111,3 @@ begin
  end if;
  v_result=jsonb_build_object('id',v_id);insert into private.pharmacy_requests values(v_req,v_actor.id,p_input,v_result);return v_result;
 end $$;
-
