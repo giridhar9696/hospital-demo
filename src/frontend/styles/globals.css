@@ -275,6 +275,12 @@ html.lenis, html.lenis body {
   body {
     background: #FFFFFF !important;
   }
+  .patient-summary header, .patient-summary footer {
+    display: block !important;
+  }
+  .patient-summary h2 {
+    break-after: avoid;
+  }
 }
 
 @keyframes scaleX {

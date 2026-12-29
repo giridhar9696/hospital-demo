@@ -13,8 +13,8 @@ export default async function PublicLayout({
   children: React.ReactNode;
 }) {
   const [settings, departments, user] = await Promise.all([
-    Promise.resolve(getSettings()),
-    Promise.resolve(getDepartments()),
+    getSettings(),
+    getDepartments(),
     getSessionUser(),
   ]);
 

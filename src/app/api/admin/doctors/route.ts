@@ -8,7 +8,7 @@ export async function GET() {
   if (!user || !isAdminRole(user.role)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
-  return NextResponse.json({ doctors: getDoctors(true) });
+  return NextResponse.json({ doctors: await getDoctors(true) });
 }
 
 export async function POST(req: NextRequest) {
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid doctor details" }, { status: 400 });
   }
-  const doctor = createDoctorRecord(
+  const doctor = await createDoctorRecord(
     {
       ...parsed.data,
       image_url: parsed.data.image_url || "/images/doctor-ananya.jpg",

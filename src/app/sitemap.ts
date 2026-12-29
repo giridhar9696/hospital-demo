@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getDepartments, getDoctors, getPackages } from "@/backend/data/store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "https://nivara-hospital.vercel.app";
   const staticRoutes = [
     "",
@@ -17,15 +17,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
   ].map((route) => ({ url: `${base}${route}`, lastModified: new Date() }));
 
-  const deptRoutes = getDepartments().map((d) => ({
+  const deptRoutes = (await getDepartments()).map((d) => ({
     url: `${base}/departments/${d.slug}`,
     lastModified: new Date(),
   }));
-  const docRoutes = getDoctors().map((d) => ({
+  const docRoutes = (await getDoctors()).map((d) => ({
     url: `${base}/doctors/${d.slug}`,
     lastModified: new Date(),
   }));
-  const pkgRoutes = getPackages().map((p) => ({
+  const pkgRoutes = (await getPackages()).map((p) => ({
     url: `${base}/health-packages/${p.slug}`,
     lastModified: new Date(),
   }));

@@ -1,20 +1,21 @@
 import { getStore } from "@/backend/data/store";
+import Link from "next/link";
 import { formatDate, formatINR } from "@/lib/utils";
 import { StatusBadge } from "@/frontend/components/common/status-badge";
 
-export default function AdminPaymentsPage() {
-  const payments = getStore().payments;
+export default async function AdminPaymentsPage() {
+  const payments = (await getStore()).payments;
   const paidTotal = payments.filter((p) => p.status === "paid").reduce((s, p) => s + p.amount, 0);
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-[28px] font-light text-navy">Payment Ledger</h1>
-          <p className="text-[14.5px] text-ink-muted">Server-verified transactions and refund tracking.</p>
+          <h1 className="font-display text-[28px] font-light text-navy">Booking payment status</h1>
+          <p className="text-[14.5px] text-ink-muted">For consultation receipts, refunds and actual collections, open <Link href="/reception/billing" className="underline text-teal">Collections and reconciliation</Link>.</p>
         </div>
         <div className="bg-white border border-hairline rounded-[4px] px-5 py-3">
-          <p className="text-[12px] text-ink-muted">Net collected (Paid)</p>
+          <p className="text-[12px] text-ink-muted">Booked fees marked paid · excludes refund adjustments</p>
           <p className="font-display text-[24px] font-medium text-navy tabular-nums">{formatINR(paidTotal)}</p>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { getDepartments, getDoctors } from "@/backend/data/store";
 import { getSessionUser } from "@/backend/auth/session";
 import { BookingWizard } from "@/frontend/components/appointments/booking-wizard";
 import { InkBrushHeading } from "@/frontend/components/common/ink-brush-heading";
+import { onlinePaymentsEnabled } from "@/backend/payments/ledger";
 
 export const metadata = { title: "Book Appointment" };
 
@@ -11,8 +12,8 @@ export default async function BookAppointmentPage({
   searchParams: Promise<{ department?: string; doctor?: string; date?: string; slot?: string }>;
 }) {
   const params = await searchParams;
-  const departments = getDepartments();
-  const doctors = getDoctors();
+  const departments = await getDepartments();
+  const doctors = await getDoctors();
   const user = await getSessionUser();
 
   return (
@@ -23,7 +24,7 @@ export default async function BookAppointmentPage({
             Book an appointment.
           </InkBrushHeading>
           <p className="text-[15.5px] text-ink">
-            Real-time slot conflict checks prevent double bookings. Complete online via Razorpay test mode or pay at the hospital desk.
+            Choose an available appointment time and pay at the hospital desk.
           </p>
         </div>
 
@@ -31,6 +32,7 @@ export default async function BookAppointmentPage({
           departments={departments}
           doctors={doctors}
           user={user}
+          onlinePaymentEnabled={Boolean(user && onlinePaymentsEnabled())}
           initialDepartmentId={params.department}
           initialDoctorId={params.doctor}
           initialDate={params.date}

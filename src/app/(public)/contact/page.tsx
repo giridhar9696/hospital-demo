@@ -5,8 +5,8 @@ import { InkBrushHeading } from "@/frontend/components/common/ink-brush-heading"
 
 export const metadata = { title: "Contact Us" };
 
-export default function ContactPage() {
-  const settings = getSettings();
+export default async function ContactPage() {
+  const settings = await getSettings();
   return (
     <div className="bg-canvas min-h-screen">
       <section className="bg-white border-b border-hairline py-16 md:py-20">

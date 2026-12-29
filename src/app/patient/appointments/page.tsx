@@ -8,7 +8,7 @@ import { buttonVariants } from "@/frontend/components/common/button";
 
 export default async function PatientAppointmentsPage() {
   const user = await getSessionUser();
-  const appointments = getStore().appointments.filter((a) => a.patient_id === user?.patient_id);
+  const appointments = (await getStore()).appointments.filter((a) => a.patient_id === user?.patient_id);
 
   return (
     <div className="space-y-6">

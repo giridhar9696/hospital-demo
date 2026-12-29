@@ -1,0 +1,5 @@
+import {spawn} from 'node:child_process';import {mkdir,writeFile} from 'node:fs/promises';import path from 'node:path';
+import {createPhase1Environment} from './phase1-environment.mjs';import {createLaboratoryFixture} from './laboratory-fixture.mjs';
+const env=createPhase1Environment();env.NEXT_PUBLIC_SITE_URL='http://127.0.0.1:3107';await mkdir(env.NIVARA_DEMO_DATA_DIR,{recursive:true});await writeFile(path.join(env.NIVARA_DEMO_DATA_DIR,'nivara-demo.json'),JSON.stringify(createLaboratoryFixture()));
+console.log('Synthetic laboratory preview http://127.0.0.1:3107/login. lab-doctor@example.test, lab-tech@example.test, lab-verifier@example.test; any local-demo password of at least six characters. Admin Console manages catalogue. No providers or genuine Auth.');
+const child=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3107'],{env,stdio:'inherit'});for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>child.kill());child.on('exit',code=>{process.exitCode=code??1;});

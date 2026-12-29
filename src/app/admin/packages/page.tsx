@@ -3,9 +3,9 @@ import { PackagesManager } from "@/frontend/components/admin/packages-manager";
 import { formatDate, formatINR } from "@/lib/utils";
 import { StatusBadge } from "@/frontend/components/common/status-badge";
 
-export default function AdminPackagesPage() {
-  const packages = getPackages(true);
-  const bookings = getStore().package_bookings;
+export default async function AdminPackagesPage() {
+  const packages = await getPackages(true);
+  const bookings = (await getStore()).package_bookings;
   return (
     <div className="space-y-8">
       <div>

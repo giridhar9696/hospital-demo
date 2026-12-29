@@ -1,8 +1,8 @@
 import { getStore } from "@/backend/data/store";
 import { ReportsManager } from "@/frontend/components/admin/reports-manager";
 
-export default function AdminReportsPage() {
-  const store = getStore();
+export default async function AdminReportsPage() {
+  const store = await getStore();
   return (
     <div className="space-y-6">
       <div>

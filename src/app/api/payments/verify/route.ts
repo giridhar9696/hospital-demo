@@ -1,32 +1,14 @@
-import crypto from "node:crypto";
-import { NextRequest, NextResponse } from "next/server";
-import { isRazorpayConfigured, verifyRazorpaySignature } from "@/backend/payments/razorpay";
-
-export async function POST(req: NextRequest) {
+import { NextResponse } from "next/server";
+import { getRazorpayClient,verifyRazorpaySignature } from "@/backend/payments/razorpay";
+import { onlinePaymentsEnabled,gatewayDatabase,paymentEntity } from "@/backend/payments/ledger";
+export async function POST(request:Request) {
+  if(!onlinePaymentsEnabled())return NextResponse.json({error:"Online payment verification is not activated."},{status:503});
   try {
-    const { order_id, payment_id, signature, demo } = await req.json();
-    if (!order_id) {
-      return NextResponse.json({ error: "Missing order_id" }, { status: 400 });
-    }
-
-    if (isRazorpayConfigured() && !demo) {
-      if (!payment_id || !signature) {
-        return NextResponse.json({ error: "Missing payment signature fields" }, { status: 400 });
-      }
-      const valid = verifyRazorpaySignature(order_id, payment_id, signature);
-      if (!valid) {
-        return NextResponse.json({ error: "Payment signature verification failed." }, { status: 400 });
-      }
-      return NextResponse.json({ verified: true, payment_id });
-    }
-
-    // Demo verification returns a deterministic synthetic payment ID
-    return NextResponse.json({
-      verified: true,
-      mode: "demo",
-      payment_id: payment_id || `pay_demo_${crypto.randomBytes(5).toString("hex")}`,
-    });
-  } catch {
-    return NextResponse.json({ error: "Verification error" }, { status: 500 });
-  }
+    const x=await request.json();
+    if(typeof x.order_id!=="string"||typeof x.payment_id!=="string"||typeof x.signature!=="string"||!verifyRazorpaySignature(x.order_id,x.payment_id,x.signature))return NextResponse.json({error:"Invalid payment signature."},{status:400});
+    const entity=paymentEntity(await getRazorpayClient()!.payments.fetch(x.payment_id));
+    if(entity.order_id!==x.order_id)return NextResponse.json({error:"Payment order mismatch."},{status:400});
+    const result=await gatewayDatabase<{status:string}>("billing_gateway_event",{p_event_id:`verify:${entity.id}:${entity.status}`,p_entity:entity});
+    return NextResponse.json({verified:result.status==="received",status:result.status});
+  }catch{return NextResponse.json({error:"Verification unresolved. Do not pay again until the ledger is checked."},{status:503});}
 }

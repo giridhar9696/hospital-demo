@@ -1,0 +1,49 @@
+{
+  "environment": "test",
+  "hospital_owner": null,
+  "support_owner": null,
+  "departments": [],
+  "doctors": [],
+  "staff_roles_confirmed": false,
+  "expected_patients_per_day": null,
+  "peak_concurrent_users": null,
+  "recovery_time_minutes": null,
+  "recovery_point_minutes": null,
+  "retention_policy_reference": null,
+  "previous_release_reference": null,
+  "evidence": {
+    "laboratory_validation": null,
+    "genuine_auth": null,
+    "provider_test_and_reconciliation": null,
+    "clinician_and_print_signoff": null,
+    "staff_rehearsal": null,
+    "capacity_test": null,
+    "database_restore": null,
+    "rollback_compatibility": null,
+    "downtime_and_service_handoff": null,
+    "pharmacy_validation": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null,
+      "reference": null
+    },
+    "inpatient_and_nursing_validation": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null,
+      "reference": null
+    },
+    "discharge_and_accounting_validation": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null,
+      "reference": null
+    },
+    "management_ui_acceptance": {
+      "status": "pending",
+      "reviewer": null,
+      "date": null,
+      "reference": null
+    }
+  }
+}

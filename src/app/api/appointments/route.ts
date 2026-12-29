@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { appointmentSchema } from "@/backend/validations";
 import { createAppointmentRecord, getStore } from "@/backend/data/store";
-import { getSessionUser, isAdminRole } from "@/backend/auth/session";
+import { getSessionUser, isReceptionRole } from "@/backend/auth/session";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const store = getStore();
-  if (isAdminRole(user.role)) {
+  const store = await getStore();
+  if (isReceptionRole(user.role) || user.role === "doctor") {
     return NextResponse.json({ appointments: store.appointments });
   }
   const own = store.appointments.filter((a) => a.patient_id === user.patient_id);
@@ -22,12 +22,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid booking details" }, { status: 400 });
     }
     const user = await getSessionUser();
-    const res = createAppointmentRecord({
+    const res = await createAppointmentRecord({
       ...parsed.data,
       patient_id: user?.patient_id,
-      payment_status: parsed.data.payment_method === "pay_at_hospital" ? "pay_at_hospital" : "paid",
-      razorpay_order_id: body.razorpay_order_id,
-      razorpay_payment_id: body.razorpay_payment_id,
+      payment_status: parsed.data.payment_method === "pay_at_hospital" ? "pay_at_hospital" : "pending",
     });
     if (res.error) {
       return NextResponse.json({ error: res.error }, { status: 409 });

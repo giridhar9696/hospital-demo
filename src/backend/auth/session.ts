@@ -2,11 +2,13 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import type { SessionUser, UserRole } from "@/types";
 import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/backend/supabase/server";
+import { isDemoMode } from "@/backend/data/mode";
 
 const COOKIE_NAME = "nivara_demo_session";
-const SECRET = process.env.DEMO_SESSION_SECRET || "nivara-local-demo-signing-key-v1";
 
 function signPayload(payload: string): string {
+  const SECRET = process.env.DEMO_SESSION_SECRET;
+  if (!isDemoMode() || !SECRET || SECRET.length < 32) throw new Error("Demo sessions are disabled or not configured");
   return crypto.createHmac("sha256", SECRET).update(payload).digest("base64url");
 }
 
@@ -42,28 +44,31 @@ export async function getSessionUser(): Promise<SessionUser | null> {
         data: { user },
       } = await supabase.auth.getUser();
       if (user) {
-        const { data: profile } = await supabase
+        const { data: profile, error: profileError } = await supabase
           .from("profiles")
           .select("full_name, role")
           .eq("id", user.id)
           .single();
-        const { data: patient } = await supabase
+        if (profileError || !profile) throw new Error("Unable to load the authenticated profile");
+        const { data: patient, error: patientError } = await supabase
           .from("patients")
           .select("id")
           .eq("profile_id", user.id)
           .maybeSingle();
+        if (patientError) throw new Error("Unable to load the patient identity");
         return {
           id: user.id,
           email: user.email || "",
           full_name: profile?.full_name || user.email || "Patient",
-          role: (profile?.role as UserRole) || "patient",
-          patient_id: patient?.id,
+          role: profile.role as UserRole,
+          patient_id: profile.role === "patient" ? patient?.id : undefined,
           mode: "supabase",
         };
       }
     }
   }
 
+  if (!isDemoMode()) return null;
   const cookieStore = await cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
   if (!token) return null;
@@ -92,6 +97,4 @@ export async function clearSessionCookie() {
   }
 }
 
-export function isAdminRole(role?: UserRole): boolean {
-  return role === "super_admin" || role === "hospital_admin" || role === "receptionist";
-}
+export { isAdminRole, isReceptionRole, sessionHome } from "@/lib/utils";

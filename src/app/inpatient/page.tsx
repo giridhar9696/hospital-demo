@@ -1,0 +1,6 @@
+import {redirect} from 'next/navigation';
+import {getSessionUser,sessionHome} from '@/backend/auth/session';
+import {PortalShell,type NavItem} from '@/frontend/components/common/portal-shell';
+import {InpatientDesk} from '@/frontend/components/inpatient/inpatient-desk';
+export const dynamic='force-dynamic';
+export default async function InpatientPage(){const u=await getSessionUser();if(!u)redirect('/login');if(!['doctor','nurse','pharmacist','billing_staff','receptionist','hospital_admin','super_admin'].includes(u.role))redirect(sessionHome(u.role));const nav:NavItem[]=[{href:'/inpatient',label:'Inpatient worklist',icon:'patients'}];if(['doctor','pharmacist','super_admin','hospital_admin'].includes(u.role))nav.push({href:'/pharmacy',label:'Prescriptions and pharmacy',icon:'packages'});if(u.role==='doctor')nav.push({href:'/staff',label:'OP queue',icon:'appointments'});if(u.role==='receptionist')nav.push({href:'/reception',label:'Reception',icon:'appointments'});if(['hospital_admin','super_admin'].includes(u.role))nav.push({href:'/admin/dashboard',label:'Overview',icon:'dashboard'});return <PortalShell title="Inpatient" user={u} navItems={nav}><InpatientDesk role={u.role}/></PortalShell>;}

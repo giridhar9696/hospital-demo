@@ -1,0 +1,12 @@
+begin;
+select set_config('request.jwt.claim.sub','',true);
+delete from public.queue_events where doctor_id='10000000-0000-4000-8000-000000000071';
+delete from public.visits where doctor_id='10000000-0000-4000-8000-000000000071';
+delete from public.payments where reference_id in (select id from public.appointments where doctor_id='10000000-0000-4000-8000-000000000071');
+delete from public.appointments where doctor_id='10000000-0000-4000-8000-000000000071';
+delete from public.doctor_schedules where doctor_id='10000000-0000-4000-8000-000000000071';
+delete from public.doctors where id='10000000-0000-4000-8000-000000000071';
+delete from public.audit_logs where actor_id in ('00000000-0000-4000-8000-000000000071','00000000-0000-4000-8000-000000000072');
+delete from public.patients where profile_id in ('00000000-0000-4000-8000-000000000071','00000000-0000-4000-8000-000000000072');
+delete from auth.users where id in ('00000000-0000-4000-8000-000000000071','00000000-0000-4000-8000-000000000072');
+commit;

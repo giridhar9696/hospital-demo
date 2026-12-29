@@ -5,7 +5,13 @@ import { PortalShell, type NavItem } from "@/frontend/components/common/portal-s
 export const dynamic = "force-dynamic";
 
 const ADMIN_NAV: NavItem[] = [
+  {href:"/pharmacy",label:"Medicine catalogue",icon:"packages"},
+  {href:"/inpatient",label:"Admissions and inpatient",icon:"patients"},
+  {href:"/laboratory",label:"Laboratory catalogue",icon:"reports"},
   { href: "/admin/dashboard", label: "Overview", icon: "dashboard" },
+  { href: "/reception", label: "Reception", icon: "patients" },
+  { href: "/reception/billing", label: "Collections and reconciliation", icon: "payments" },
+  { href: "/reception/queue", label: "Arrivals and queue", icon: "appointments" },
   { href: "/admin/appointments", label: "Appointments", icon: "appointments" },
   { href: "/admin/doctors", label: "Doctors", icon: "doctors" },
   { href: "/admin/departments", label: "Departments", icon: "departments" },

@@ -4,7 +4,7 @@ import { FeedbackForm } from "@/frontend/components/patient/feedback-form";
 
 export default async function PatientFeedbackPage() {
   const user = await getSessionUser();
-  const store = getStore();
+  const store = await getStore();
   const appointments = store.appointments.filter(
     (a) => a.patient_id === user?.patient_id && a.status === "completed"
   );

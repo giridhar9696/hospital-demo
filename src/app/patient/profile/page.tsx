@@ -1,11 +1,13 @@
+import { notFound } from "next/navigation";
 import { getSessionUser } from "@/backend/auth/session";
 import { getStore } from "@/backend/data/store";
 import { ProfileForm } from "@/frontend/components/patient/profile-form";
 
 export default async function PatientProfilePage() {
   const user = await getSessionUser();
-  const patient = getStore().patients.find((p) => p.id === user?.patient_id) ?? getStore().patients[0];
+  const patient = (await getStore()).patients.find((p) => p.id === user?.patient_id);
 
+  if (!patient) notFound();
   return (
     <div className="space-y-6">
       <div>

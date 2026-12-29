@@ -1,4 +1,8 @@
 export type UserRole =
+  | "pharmacist"
+  | "nurse"
+  | "billing_staff"
+  | "lab_technician"
   | "super_admin"
   | "hospital_admin"
   | "receptionist"
@@ -31,6 +35,7 @@ export type ReportCategory =
   | "General Diagnostic Report";
 
 export interface Profile {
+  can_verify_lab?: boolean;
   id: string;
   email: string;
   full_name: string;
@@ -42,8 +47,9 @@ export interface Profile {
 }
 
 export interface Patient {
+  reception_registration_key?: string;
   id: string;
-  profile_id: string;
+  profile_id: string | null;
   patient_code: string;
   full_name: string;
   email: string;
@@ -145,6 +151,7 @@ export interface HealthPackage {
 }
 
 export interface Appointment {
+  booking_source?: "online" | "walk_in";
   id: string;
   reference: string;
   patient_id: string;
@@ -278,6 +285,7 @@ export interface HospitalSettings {
 }
 
 export interface AuditLog {
+  details?: Record<string, unknown>;
   id: string;
   actor_name: string;
   actor_role: UserRole;
@@ -297,6 +305,28 @@ export interface SessionUser {
 }
 
 export interface NivaraStore {
+  inpatient_beds?: import("./inpatient").HospitalBed[];
+  inpatient_episodes?: import("./inpatient").InpatientEpisode[];
+  inpatient_care?: import("./inpatient").CareRecord[];
+  inpatient_money?: import("./inpatient").InpatientMoney[];
+  inpatient_requests?: {id:string;actor_id:string;payload:string;result:{id:string}}[];
+  medicines?: import("./pharmacy").Medicine[];
+  prescriptions?: import("./pharmacy").Prescription[];
+  medicine_batches?: import("./pharmacy").MedicineBatch[];
+  stock_entries?: import("./pharmacy").StockEntry[];
+  pharmacy_requests?: {id:string;actor_id:string;payload:string;result:{id:string}}[];
+  lab_catalogue?: import("./laboratory").LabTest[];
+  lab_orders?: import("./laboratory").LabOrder[];
+  lab_requests?: {id:string;actor_id:string;payload:string;result:{id:string}}[];
+  billing_collections?: import("./billing").BillingEntry[];
+  billing_charge_ids?: Record<string, string>;
+  billing_refunds?: import("./billing").BillingRefund[];
+  billing_deferrals?: import("./billing").BillingDeferral[];
+  billing_requests?: { id: string; signature: string; actor_id: string; result: { id: string; action: string } }[];
+  clinical_notes?: import("./clinical").ClinicalNote[];
+  clinical_amendments?: import("./clinical").ClinicalAmendment[];
+  queue_events?: import("./queue").QueueEvent[];
+  reception_visits?: import("./reception").ReceptionVisit[];
   profiles: Profile[];
   patients: Patient[];
   departments: Department[];

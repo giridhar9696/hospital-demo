@@ -1,0 +1,99 @@
+/* Every selector is scoped: public routes never mount this wrapper. */
+.management-theme {
+  --management-red: #E63946;
+  --management-canvas: #F1FAEE;
+  --management-aqua: #A8DADC;
+  --management-blue: #457B9D;
+  --management-navy: #1D3557;
+  --management-muted: #415D75;
+  --management-danger-ink: #A51D30;
+  --color-navy: #1D3557;
+  --color-navy-deep: #1D3557;
+  --color-navy-soft: #457B9D;
+  --color-teal: #457B9D;
+  --color-teal-dark: #1D3557;
+  --color-teal-tint: #A8DADC;
+  --color-canvas: #F1FAEE;
+  --color-gold: #E63946;
+  --color-gold-deep: #A51D30;
+  --color-ink: #1D3557;
+  --color-ink-strong: #1D3557;
+  --color-ink-muted: #415D75;
+  --color-hairline: #A8DADC;
+  --color-hairline-strong: #457B9D;
+  min-height: 100vh;
+  background: var(--management-canvas);
+  color: var(--management-navy);
+  color-scheme: light;
+}
+.management-theme :is(h1,h2,h3,h4) { color: var(--management-navy); font-weight: 600; letter-spacing: -.025em; }
+.management-theme ::selection { background: var(--management-navy); color: white; }
+.management-theme :is(.text-navy,.text-ink,.text-ink-strong,.text-slate-800,.text-slate-900,.text-teal,.text-teal-dark) { color: var(--management-navy); }
+.management-theme :is(.text-ink-muted,.text-slate-500,.text-slate-600,.text-slate-700) { color: var(--management-muted); }
+.management-theme :is(.bg-canvas,.bg-slate-50,.bg-slate-100) { background-color: var(--management-canvas); }
+.management-theme [class~="bg-canvas/50"] { background-color: color-mix(in srgb,var(--management-canvas) 50%,transparent); }
+.management-theme [class~="bg-teal-tint/60"] { background-color: color-mix(in srgb,var(--management-aqua) 60%,transparent); }
+.management-theme :is([class~="bg-gold/15"],[class~="bg-gold/25"]) { background-color: var(--management-aqua); }
+.management-theme :is([class~="border-gold/40"],[class~="border-navy/40"],[class~="border-teal/20"],[class~="border-teal/30"],.border-red-200) { border-color: var(--management-blue); }
+.management-theme :is(.bg-teal-tint,.bg-teal-50,.bg-blue-50,.bg-amber-100) { background-color: var(--management-aqua); color: var(--management-navy); }
+.management-theme :is(.bg-navy,.bg-navy-deep,.bg-teal,.bg-teal-800,.bg-teal-700) { background-color: var(--management-navy); color: var(--management-canvas); }
+.management-theme :is(.border-hairline,.border-slate-300,.border-slate-200,.border-teal,.border-teal-700,.border):not(.management-sidebar *) { border-color: var(--management-aqua); }
+.management-theme :is(.text-gold,.text-gold-deep) { color: var(--management-aqua); }
+.management-theme main :is(.text-gold,.text-gold-deep) { color: var(--management-navy); }
+.management-theme :is(.bg-navy,.bg-navy-deep,.bg-teal-800) :is(h1,h2,h3,h4) { color: var(--management-canvas); }
+.management-theme :is(.text-red-700,.text-red-800,.text-amber-800) { color: var(--management-danger-ink); }
+.management-theme [class~="text-[#9E2A2B]"] { color: var(--management-danger-ink); }
+.management-theme [class~="text-[#1E5C42]"] { color: var(--management-navy); }
+.management-theme .text-ink-muted { color: var(--management-muted); }
+.management-theme :is(.bg-red-50,.bg-amber-50) { background: color-mix(in srgb,var(--management-red) 9%,white); }
+.management-theme :is([role=alert],strong.text-red-800) { border-left: 3px solid var(--management-red); padding-left: .75rem; }
+.management-theme :is(input,textarea,select) {
+  color: var(--management-navy); background-color: white;
+  border-color: var(--management-blue); border-radius: 6px;
+  accent-color: var(--management-navy);
+}
+.management-theme :is(input,textarea,select)::placeholder { color: var(--management-muted); opacity: 1; }
+.management-theme :is(input,textarea,select,button,a,summary):focus-visible {
+  outline: 3px solid var(--management-blue); outline-offset: 3px;
+}
+.management-theme :is(input,textarea):read-only { background-color: var(--management-canvas); }
+.management-theme :is(button,input,textarea,select):disabled { opacity: .55; cursor: not-allowed; }
+.management-theme button { cursor: pointer; }
+.management-theme main button:not(.liquid-btn):not([class*="bg-"]) {
+  border: 1px solid var(--management-blue); border-radius: 6px;
+  padding: .5rem .75rem; color: var(--management-navy); background: white;
+}
+.management-theme main button:not(:disabled):hover { border-color: var(--management-navy); }
+.management-theme .liquid-btn { border-radius: 6px; box-shadow: none; backdrop-filter: none; }
+.management-theme .liquid-btn::before,.management-theme .liquid-btn::after { display: none; }
+.management-theme :is(.liquid-btn--obsidian,.liquid-btn--teal) {
+  background: var(--management-navy); color: var(--management-canvas); border: 1px solid var(--management-navy);
+}
+.management-theme :is(.liquid-btn--frosted,.liquid-btn--ghost,.liquid-btn--glass-dark,.liquid-btn--glass-light) {
+  background: white; color: var(--management-navy); border: 1px solid var(--management-blue);
+}
+.management-theme .liquid-btn--danger { background: var(--management-danger-ink); color: white; border: 1px solid var(--management-danger-ink); }
+.management-theme :is(.liquid-btn--obsidian,.liquid-btn--teal):hover { background: #294970; }
+.management-theme :is(.liquid-btn--frosted,.liquid-btn--ghost):hover { background: var(--management-canvas); }
+.management-theme .management-sidebar { background: var(--management-navy); border-right: 1px solid var(--management-blue); }
+.management-theme .management-sidebar nav a { border-left: 3px solid transparent; color: var(--management-canvas); border-radius: 6px; }
+.management-theme .management-sidebar nav a[aria-current=page] { background: var(--management-aqua); color: var(--management-navy); border-left-color: var(--management-red); }
+.management-theme .management-sidebar nav a:hover { background: #294970; color: var(--management-canvas); }
+.management-theme .management-sidebar nav a[aria-current=page]:hover { background: var(--management-aqua); color: var(--management-navy); }
+.management-theme a[aria-current=page] { background: var(--management-aqua); color: var(--management-navy); border-left: 3px solid var(--management-red); }
+.management-theme .management-sidebar :is(.text-white\/55,.text-white\/70) { color: var(--management-aqua); }
+.management-theme main { line-height: 1.55; }
+.management-theme :is(th,thead) { background: var(--management-canvas); color: var(--management-muted); }
+.management-theme td { border-color: var(--management-aqua); }
+.management-theme tr:hover td { background-color: color-mix(in srgb,var(--management-aqua) 15%,white); }
+.management-theme [data-management-status] { color: var(--management-navy); background: var(--management-canvas); border-color: var(--management-blue); }
+.management-theme :is([data-management-status=paid],[data-management-status=completed],[data-management-status=confirmed],[data-management-status=published],[data-management-status=resolved]) { background: var(--management-aqua); }
+.management-theme :is([data-management-status=failed],[data-management-status=rejected],[data-management-status=cancelled],[data-management-status=no_show]) { color: var(--management-danger-ink); border-color: var(--management-red); background: color-mix(in srgb,var(--management-red) 8%,white); }
+.management-theme .management-auth-art { background: var(--management-navy); }
+.management-theme .management-auth-art img { opacity: .2; }
+.management-theme .management-auth-art [class*="gradient"] { background: linear-gradient(0deg,#1D3557,transparent); }
+.management-theme .patient-summary { background: white; border-top: 5px solid var(--management-red); }
+@media print {
+  .management-theme { background: white; min-height: 0; color: #1D3557; }
+  .management-theme .patient-summary { border-top: 2px solid #1D3557; }
+}

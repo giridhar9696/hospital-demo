@@ -1,8 +1,8 @@
 import { getStore } from "@/backend/data/store";
 import { formatDate } from "@/lib/utils";
 
-export default function AdminPatientsPage() {
-  const patients = getStore().patients;
+export default async function AdminPatientsPage() {
+  const patients = (await getStore()).patients;
   return (
     <div className="space-y-6">
       <div>

@@ -10,6 +10,6 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "doctorId and date are required" }, { status: 400 });
   }
 
-  const slots = getAvailableSlots(doctorId, date);
+  const slots = await getAvailableSlots(doctorId, date);
   return NextResponse.json({ slots });
 }

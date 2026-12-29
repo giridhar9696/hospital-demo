@@ -1,3 +1,5 @@
+import { isDemoMode } from "@/backend/data/mode";
+import { updateRow, insertRow } from "@/backend/data/database";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { mutateStore, appendAuditLog } from "@/backend/data/store";
@@ -12,6 +14,15 @@ export async function POST(req: NextRequest) {
   const body = await req.json();
   if (!body.name || !body.short_description) {
     return NextResponse.json({ error: "Name and short description are required." }, { status: 400 });
+  }
+  if (!isDemoMode()) {
+    const department=await insertRow("departments", {
+      name:String(body.name),slug:slugify(String(body.name)),category:String(body.category || "Family & Care"),
+      short_description:String(body.short_description),description:String(body.description || body.short_description),
+      image_url:typeof body.image_url === "string" ? body.image_url : "/images/hero-atrium.jpg",
+      floor_wing:typeof body.floor_wing === "string" ? body.floor_wing : "Main Wing",
+    });
+    return NextResponse.json({department},{status:201});
   }
   const department = mutateStore((store) => {
     const now = new Date().toISOString();
@@ -48,6 +59,11 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
   const { id, is_published } = await req.json();
+  if (!isDemoMode()) {
+    if (typeof is_published !== "boolean") return NextResponse.json({error:"Invalid visibility"},{status:400});
+    const department=await updateRow("departments",id,{is_published});
+    return department ? NextResponse.json({department}) : NextResponse.json({error:"Not found"},{status:404});
+  }
   const department = mutateStore((store) => {
     const dept = store.departments.find((d) => d.id === id);
     if (!dept) return null;

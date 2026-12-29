@@ -3,10 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "phase7:readiness": "node scripts/phase7-readiness.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=2 scripts/*.test.mjs",
+    "phase1:serve": "node scripts/phase1-server.mjs",
+    "phase1:supabase": "node --env-file=.env.phase1.local node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3102",
+    "phase1:database": "node --env-file=.env.phase1.local scripts/phase1-database-check.mjs",
+    "phase2:database": "node --env-file=.env.phase1.local scripts/phase2-database-check.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
@@ -25,10 +32,13 @@
     "zod": "^3.25.0"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4.1.6",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.31",
     "postcss": "^8.5.3",
     "tailwindcss": "^4.1.6",
     "typescript": "^5.8.3"

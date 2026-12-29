@@ -1,3 +1,5 @@
+import { isDemoMode } from "@/backend/data/mode";
+import { updateRow } from "@/backend/data/database";
 import { NextRequest, NextResponse } from "next/server";
 import { profileUpdateSchema } from "@/backend/validations";
 import { mutateStore } from "@/backend/data/store";
@@ -14,6 +16,10 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 });
   }
 
+  if (!isDemoMode()) {
+    const patient = await updateRow("patients", user.patient_id, parsed.data);
+    return patient ? NextResponse.json({patient}) : NextResponse.json({error:"Patient not found"},{status:404});
+  }
   const patient = mutateStore((store) => {
     const p = store.patients.find((item) => item.id === user.patient_id);
     if (!p) return null;

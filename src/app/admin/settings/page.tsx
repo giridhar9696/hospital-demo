@@ -2,8 +2,8 @@ import { getStore } from "@/backend/data/store";
 import { formatDate } from "@/lib/utils";
 import { StatusBadge } from "@/frontend/components/common/status-badge";
 
-export default function AdminSettingsPage() {
-  const store = getStore();
+export default async function AdminSettingsPage() {
+  const store = await getStore();
   return (
     <div className="space-y-8">
       <div>

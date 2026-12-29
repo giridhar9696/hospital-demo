@@ -13,14 +13,14 @@ export default async function DoctorDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const doc = getDoctorBySlug(slug);
+  const doc = await getDoctorBySlug(slug);
   if (!doc) notFound();
 
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   if (tomorrow.getDay() === 0) tomorrow.setDate(tomorrow.getDate() + 1);
   const dateStr = tomorrow.toISOString().slice(0, 10) || getTodayISO();
-  const sampleSlots = getAvailableSlots(doc.id, dateStr).filter((s) => s.available).slice(0, 6);
+  const sampleSlots = (await getAvailableSlots(doc.id, dateStr)).filter((s) => s.available).slice(0, 6);
 
   return (
     <div className="bg-canvas min-h-screen py-12 md:py-20">

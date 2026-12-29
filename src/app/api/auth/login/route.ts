@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStore } from "@/backend/data/store";
-import { setDemoSessionCookie } from "@/backend/auth/session";
+import { setDemoSessionCookie, sessionHome } from "@/backend/auth/session";
+import { isDemoMode } from "@/backend/data/mode";
 import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/backend/supabase/server";
 
 export async function POST(req: NextRequest) {
@@ -8,8 +9,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
 
     // Explicit demo quick-access button flow (only when Supabase is not configured)
-    if (body.demoRole && !isSupabaseServerConfigured()) {
-      const store = getStore();
+    if (body.demoRole && isDemoMode()) {
+      const store = await getStore();
       if (body.demoRole === "admin") {
         const admin = store.profiles.find((p) => p.role === "super_admin")!;
         await setDemoSessionCookie({
@@ -47,14 +48,16 @@ export async function POST(req: NextRequest) {
         if (error || !data.user) {
           return NextResponse.json({ error: error?.message || "Invalid credentials" }, { status: 401 });
         }
-        const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
-        const redirect = profile?.role === "patient" ? "/patient/dashboard" : "/admin/dashboard";
+        const { data: profile, error: profileError } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
+        if (profileError || !profile) return NextResponse.json({ error: "Account profile is unavailable." }, { status: 503 });
+        const redirect = sessionHome(profile.role);
         return NextResponse.json({ redirect });
       }
     }
 
-    // Demo fallback lookup
-    const store = getStore();
+    if (!isDemoMode()) return NextResponse.json({ error: "Authentication is not configured." }, { status: 503 });
+    // Explicit local demo lookup.
+    const store = await getStore();
     const existing = store.profiles.find((p) => p.email.toLowerCase() === email);
     if (!existing) {
       return NextResponse.json(
@@ -72,7 +75,7 @@ export async function POST(req: NextRequest) {
       mode: "demo",
     });
     return NextResponse.json({
-      redirect: existing.role === "patient" ? "/patient/dashboard" : "/admin/dashboard",
+      redirect: sessionHome(existing.role),
     });
   } catch {
     return NextResponse.json({ error: "Unable to sign in right now." }, { status: 500 });

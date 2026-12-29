@@ -6,14 +6,14 @@ import { PrintButton } from "@/frontend/components/common/print-button";
 
 export default async function PatientPaymentsPage() {
   const user = await getSessionUser();
-  const payments = getStore().payments.filter((p) => p.patient_id === user?.patient_id);
+  const payments = (await getStore()).payments.filter((p) => p.patient_id === user?.patient_id);
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-[28px] font-light text-navy">Payment History</h1>
-          <p className="text-[14.5px] text-ink-muted">Receipts for consultations and preventive checkup packages.</p>
+          <p className="text-[14.5px] text-ink-muted">Booking payment status for consultations and preventive checkup packages. Ask reception for a consultation collection receipt or refund details.</p>
         </div>
         <PrintButton label="Print statement" />
       </div>

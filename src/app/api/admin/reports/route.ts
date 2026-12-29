@@ -2,18 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { addMedicalReportRecord, getStore } from "@/backend/data/store";
 import { getSessionUser, isAdminRole } from "@/backend/auth/session";
 import type { ReportCategory } from "@/types";
+import { isDemoMode } from "@/backend/data/mode";
 
 export async function POST(req: NextRequest) {
   const user = await getSessionUser();
   if (!user || !isAdminRole(user.role)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
+  if (!isDemoMode()) return NextResponse.json({ error: "Clinical reports are managed through the assigned doctor workflow." }, { status: 403 });
   const body = await req.json();
-  const patient = getStore().patients.find((p) => p.id === body.patient_id);
+  const patient = (await getStore()).patients.find((p) => p.id === body.patient_id);
   if (!patient || !body.title || !body.category) {
     return NextResponse.json({ error: "Patient, title, and category are required." }, { status: 400 });
   }
-  const report = addMedicalReportRecord(
+  const report = await addMedicalReportRecord(
     {
       patient_id: patient.id,
       patient_name: patient.full_name,

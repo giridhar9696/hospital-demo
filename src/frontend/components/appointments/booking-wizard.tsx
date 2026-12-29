@@ -8,11 +8,13 @@ import { formatDate, formatINR, formatTime12h, getTodayISO } from "@/lib/utils";
 import { Button, buttonVariants } from "@/frontend/components/common/button";
 import { BeamState } from "@/frontend/components/common/beam-state";
 import { cn } from "@/lib/utils";
+import { AppointmentPayment } from "@/frontend/components/patient/appointment-payment";
 
 export function BookingWizard({
   departments,
   doctors,
   user,
+  onlinePaymentEnabled = false,
   initialDepartmentId,
   initialDoctorId,
   initialDate,
@@ -21,6 +23,7 @@ export function BookingWizard({
   departments: Department[];
   doctors: Doctor[];
   user: SessionUser | null;
+  onlinePaymentEnabled?: boolean;
   initialDepartmentId?: string;
   initialDoctorId?: string;
   initialDate?: string;
@@ -44,7 +47,7 @@ export function BookingWizard({
   const [patientEmail, setPatientEmail] = useState(user?.email || "");
   const [patientPhone, setPatientPhone] = useState("");
   const [reason, setReason] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"online" | "pay_at_hospital">("online");
+  const [paymentMethod, setPaymentMethod] = useState<"online" | "pay_at_hospital">(onlinePaymentEnabled ? "online" : "pay_at_hospital");
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -95,37 +98,6 @@ export function BookingWizard({
     setSubmitting(true);
     setError("");
     try {
-      let razorpayOrderId: string | undefined;
-      let razorpayPaymentId: string | undefined;
-
-      if (paymentMethod === "online") {
-        // 1. Create server-side order (real Razorpay test order if keys exist, else demo order)
-        const orderRes = await fetch("/api/payments/create-order", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ amount: selectedDoctor.consultation_fee }),
-        });
-        const orderData = await orderRes.json();
-        if (!orderRes.ok) {
-          setError(orderData.error || "Could not initialize payment.");
-          return;
-        }
-        razorpayOrderId = orderData.order_id;
-
-        // 2. Server-side verification step
-        const verifyRes = await fetch("/api/payments/verify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ order_id: razorpayOrderId, demo: orderData.mode === "demo" }),
-        });
-        const verifyData = await verifyRes.json();
-        if (!verifyRes.ok || !verifyData.verified) {
-          setError(verifyData.error || "Payment verification failed.");
-          return;
-        }
-        razorpayPaymentId = verifyData.payment_id;
-      }
-
       const bookRes = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -139,8 +111,6 @@ export function BookingWizard({
           patient_phone: patientPhone,
           reason,
           payment_method: paymentMethod,
-          razorpay_order_id: razorpayOrderId,
-          razorpay_payment_id: razorpayPaymentId,
         }),
       });
       const bookData = await bookRes.json();
@@ -194,12 +164,13 @@ export function BookingWizard({
             <p className="font-medium text-navy capitalize">{confirmed.payment_status.replace(/_/g, " ")}</p>
           </div>
         </div>
+        {onlinePaymentEnabled && paymentMethod === "online" && <AppointmentPayment appointmentId={confirmed.id}/>}
         <div className="flex flex-wrap gap-3 no-print">
           <Link href="/patient/appointments" className={buttonVariants({ variant: "primary" })}>
             View in Patient Portal
           </Link>
           <Button variant="secondary" onClick={() => window.print()}>
-            <Printer className="w-4 h-4" /> Print receipt
+            <Printer className="w-4 h-4" /> Print booking
           </Button>
           <Link href="/" className={buttonVariants({ variant: "ghost" })}>
             Return home
@@ -436,7 +407,7 @@ export function BookingWizard({
             <div>
               <h3 className="font-display text-[18px] font-medium text-navy mb-3">Choose payment method</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <button
+                {onlinePaymentEnabled && <button
                   type="button"
                   onClick={() => setPaymentMethod("online")}
                   className={cn(
@@ -447,7 +418,7 @@ export function BookingWizard({
                   <CreditCard className="w-5 h-5 text-teal mb-2.5" />
                   <p className="font-medium text-navy text-[15px]">Pay online (Razorpay test)</p>
                   <p className="text-[13px] text-ink-muted mt-1">Server-verified test order · instant confirmation</p>
-                </button>
+                </button>}
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("pay_at_hospital")}

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getSessionUser } from "@/backend/auth/session";
+import { getSessionUser, sessionHome } from "@/backend/auth/session";
 import { PortalShell, type NavItem } from "@/frontend/components/common/portal-shell";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +22,7 @@ export default async function PatientLayout({
 }) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
+  if (user.role !== "patient") redirect(sessionHome(user.role));
 
   return (
     <PortalShell title="Patient" user={user} navItems={PATIENT_NAV}>

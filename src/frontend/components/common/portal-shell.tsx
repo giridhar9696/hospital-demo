@@ -25,6 +25,7 @@ import {
 import { NivaraLogo } from "@/frontend/components/common/nivara-logo";
 import { cn } from "@/lib/utils";
 import type { SessionUser } from "@/types";
+import '@/frontend/styles/management.css';
 
 const ICON_MAP = {
   dashboard: LayoutDashboard,
@@ -70,9 +71,9 @@ export function PortalShell({
   }
 
   return (
-    <div className="min-h-screen bg-canvas flex flex-col lg:flex-row">
+    <div className="management-theme min-h-screen bg-canvas flex flex-col lg:flex-row">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col bg-navy text-white border-r border-white/10 lg:fixed lg:inset-y-0 no-print">
+      <aside className="management-sidebar hidden lg:flex lg:w-64 lg:flex-col bg-navy text-white border-r border-white/10 lg:fixed lg:inset-y-0 no-print">
         <div className="h-[72px] px-6 flex items-center justify-between border-b border-white/12">
           <Link href="/">
             <NivaraLogo tone="light" compact />
@@ -90,6 +91,7 @@ export function PortalShell({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? 'page' : undefined}
                 className={cn(
                   "flex items-center gap-3 px-3 py-2.5 rounded-[4px] text-[14px] font-medium transition-colors",
                   active
@@ -153,6 +155,7 @@ export function PortalShell({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? 'page' : undefined}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
                   "flex items-center gap-3 px-4 py-3 rounded-[4px] text-[15px]",

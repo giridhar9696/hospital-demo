@@ -34,8 +34,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const patient = getStore().patients.find((p) => p.id === user.patient_id);
-    const report = addMedicalReportRecord(
+    const patient = (await getStore()).patients.find((p) => p.id === user.patient_id);
+    const report = await addMedicalReportRecord(
       {
         patient_id: user.patient_id,
         patient_name: patient?.full_name || user.full_name,

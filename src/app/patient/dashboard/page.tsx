@@ -8,7 +8,7 @@ import { buttonVariants } from "@/frontend/components/common/button";
 
 export default async function PatientDashboardPage() {
   const user = await getSessionUser();
-  const store = getStore();
+  const store = await getStore();
   const patientId = user?.patient_id;
 
   const appointments = store.appointments.filter((a) => a.patient_id === patientId);

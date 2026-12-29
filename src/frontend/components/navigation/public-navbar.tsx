@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Menu, X, ChevronDown, ArrowRight, LogOut } from "lucide-react";
 import { NivaraLogo } from "@/frontend/components/common/nivara-logo";
 import { buttonVariants } from "@/frontend/components/common/button";
-import { cn } from "@/lib/utils";
+import { cn, sessionHome, isAdminRole } from "@/lib/utils";
 import type { Department, HospitalSettings, SessionUser } from "@/types";
 
 export function PublicNavbar({
@@ -149,18 +149,14 @@ export function PublicNavbar({
           </Link>
           <Link
             href={
-              user
-                ? user.role === "patient"
-                  ? "/patient/dashboard"
-                  : "/admin/dashboard"
-                : "/login"
+              user ? sessionHome(user.role) : "/login"
             }
             className="px-3 py-2 text-[14px] font-medium text-ink hover:text-navy transition-colors whitespace-nowrap"
           >
             {user
               ? user.role === "patient"
                 ? "Patient portal"
-                : "Admin console"
+                : isAdminRole(user.role) ? "Admin console" : "Staff access"
               : "Sign in"}
           </Link>
           {user ? (
@@ -230,7 +226,7 @@ export function PublicNavbar({
             ))}
             <div className="mt-6 flex flex-col gap-3">
               <Link
-                href={user ? (user.role === "patient" ? "/patient/dashboard" : "/admin/dashboard") : "/login"}
+                href={user ? sessionHome(user.role) : "/login"}
                 onClick={() => setMobileOpen(false)}
                 className={buttonVariants({ variant: "secondary", size: "lg" })}
               >

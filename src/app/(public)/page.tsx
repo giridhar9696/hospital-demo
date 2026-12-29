@@ -58,17 +58,17 @@ const CARE_STANDARDS = [
   },
 ];
 
-export default function HomePage() {
-  const settings = getSettings();
-  const departments = getDepartments();
-  const doctors = getDoctors();
+export default async function HomePage() {
+  const settings = await getSettings();
+  const departments = await getDepartments();
+  const doctors = await getDoctors();
   const featuredDoctors = doctors.filter((d) => d.is_featured).slice(0, 4);
   const services = getServices();
   const stackedFacilities = FACILITY_STACK_IDS.map((id) =>
     services.find((s) => s.id === id)
   ).filter(Boolean) as typeof services;
-  const packages = getPackages().slice(0, 6);
-  const testimonials = getPublishedTestimonials().slice(0, 3);
+  const packages = (await getPackages()).slice(0, 6);
+  const testimonials = (await getPublishedTestimonials()).slice(0, 3);
 
   const numericPatients = Number(settings.stats.patients_served.replace(/[^0-9]/g, "")) || 24500;
 

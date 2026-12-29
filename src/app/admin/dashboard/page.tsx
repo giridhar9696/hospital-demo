@@ -3,14 +3,19 @@ import { getStore } from "@/backend/data/store";
 import { formatDate, formatINR, formatTime12h } from "@/lib/utils";
 import { StatusBadge } from "@/frontend/components/common/status-badge";
 import { AdminCharts } from "@/frontend/components/admin/admin-charts";
+import { getSessionUser } from "@/backend/auth/session";
+import { redirect } from "next/navigation";
+import { getBilling } from "@/backend/data/billing";
+import { billingOverview } from "@/backend/data/billing-rules";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminDashboardPage() {
-  const store = getStore();
-  const totalRevenue = store.payments
-    .filter((p) => p.status === "paid")
-    .reduce((sum, p) => sum + p.amount, 0);
+export default async function AdminDashboardPage() {
+  const store = await getStore();
+  const user=await getSessionUser();if(!user)redirect('/login');
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+  const financial=billingOverview(await getBilling(user),today);
+  const totalRevenue=financial.net_paise/100;
 
   const pendingApts = store.appointments.filter((a) => a.status === "pending").length;
   const completedApts = store.appointments.filter((a) => a.status === "completed").length;
@@ -27,14 +32,10 @@ export default function AdminDashboardPage() {
     .slice(0, 6);
 
   // Monthly aggregation from store records
-  const monthLabels = ["Oct", "Nov", "Dec"];
-  const monthKeys = ["2026-10", "2026-11", "2026-12"];
-  const trendData = monthKeys.map((key, idx) => ({
-    month: monthLabels[idx],
+  const trendData = financial.months.map(({key,month,net_paise}) => ({
+    month,
     appointments: store.appointments.filter((a) => a.appointment_date.startsWith(key)).length,
-    revenue: store.payments
-      .filter((p) => p.status === "paid" && p.created_at.startsWith(key))
-      .reduce((s, p) => s + p.amount, 0),
+    revenue: net_paise/100,
   }));
 
   return (
@@ -54,7 +55,7 @@ export default function AdminDashboardPage() {
           { label: "Total patients", value: store.patients.length },
           { label: "Active doctors", value: store.doctors.filter((d) => d.is_active).length },
           { label: "Pending appointments", value: pendingApts },
-          { label: "Collected revenue", value: formatINR(totalRevenue) },
+          { label: "Net OP collections", value: formatINR(totalRevenue) },
         ].map((kpi) => (
           <div key={kpi.label} className="bg-white border border-hairline rounded-[4px] p-5">
             <p className="text-[12.5px] text-ink-muted mb-1">{kpi.label}</p>

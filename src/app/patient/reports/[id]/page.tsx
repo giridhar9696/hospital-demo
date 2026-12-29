@@ -14,7 +14,7 @@ export default async function PatientReportDetailPage({
 }) {
   const { id } = await params;
   const user = await getSessionUser();
-  const rep = getStore().medical_reports.find((r) => r.id === id);
+  const rep = (await getStore()).medical_reports.find((r) => r.id === id);
   if (!rep) notFound();
   if (!isAdminRole(user?.role) && rep.patient_id !== user?.patient_id) notFound();
 

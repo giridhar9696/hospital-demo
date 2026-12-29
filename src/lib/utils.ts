@@ -1,5 +1,19 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import type { UserRole } from "@/types";
+
+export function isAdminRole(role?: UserRole): boolean {
+  return role === "super_admin" || role === "hospital_admin";
+}
+export function isReceptionRole(role?: UserRole): boolean {
+  return isAdminRole(role) || role === "receptionist";
+}
+export function sessionHome(role: UserRole): string {
+  if(role === "pharmacist") return "/pharmacy";
+  if(role === "nurse" || role === "billing_staff") return "/inpatient";
+  if(role === "lab_technician") return "/laboratory";
+  return isAdminRole(role) ? "/admin/dashboard" : role === "patient" ? "/patient/dashboard" : role === "receptionist" ? "/reception" : "/staff";
+}
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

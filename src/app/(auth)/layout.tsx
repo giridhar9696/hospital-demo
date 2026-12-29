@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { NivaraLogo } from "@/frontend/components/common/nivara-logo";
+import '@/frontend/styles/management.css';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-canvas">
+    <div className="management-theme min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-canvas">
       <div className="lg:col-span-6 xl:col-span-5 flex flex-col justify-between p-6 sm:p-10 md:p-14 bg-white border-r border-hairline">
         <div>
           <Link href="/">
@@ -17,7 +18,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <Link href="/privacy-policy" className="hover:text-navy">Privacy Policy</Link>
         </div>
       </div>
-      <div className="hidden lg:block lg:col-span-6 xl:col-span-7 relative bg-navy">
+      <div className="management-auth-art hidden lg:block lg:col-span-6 xl:col-span-7 relative bg-navy">
         <Image
           src="/images/hero-atrium.jpg"
           alt="Nivarana Hospital main atrium"

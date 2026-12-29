@@ -4,6 +4,7 @@ import { registerSchema } from "@/backend/validations";
 import { mutateStore } from "@/backend/data/store";
 import { setDemoSessionCookie } from "@/backend/auth/session";
 import { createSupabaseServerClient, isSupabaseServerConfigured } from "@/backend/supabase/server";
+import { isDemoMode } from "@/backend/data/mode";
 
 export async function POST(req: NextRequest) {
   try {
@@ -25,10 +26,11 @@ export async function POST(req: NextRequest) {
         if (error || !data.user) {
           return NextResponse.json({ error: error?.message || "Registration failed" }, { status: 400 });
         }
-        return NextResponse.json({ redirect: "/patient/dashboard" });
+        return NextResponse.json({ redirect: data.session ? "/patient/dashboard" : "/login", requires_confirmation: !data.session });
       }
     }
 
+    if (!isDemoMode()) return NextResponse.json({ error: "Registration is not configured." }, { status: 503 });
     const result = mutateStore((store) => {
       const exists = store.profiles.find((p) => p.email.toLowerCase() === email.toLowerCase());
       if (exists) return { error: "An account with this email already exists." };

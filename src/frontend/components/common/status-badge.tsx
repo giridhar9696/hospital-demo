@@ -30,6 +30,7 @@ export function StatusBadge({
     .replace(/\b\w/g, (c) => c.toUpperCase());
   return (
     <span
+      data-management-status={status}
       className={cn(
         "inline-flex items-center px-2.5 py-0.5 text-[12px] font-medium border rounded-[3px] whitespace-nowrap",
         TONE_MAP[status] ?? "bg-canvas text-ink border-hairline",

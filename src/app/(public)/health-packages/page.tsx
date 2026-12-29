@@ -6,8 +6,8 @@ import { InkBrushHeading } from "@/frontend/components/common/ink-brush-heading"
 
 export const metadata = { title: "Health Packages" };
 
-export default function HealthPackagesPage() {
-  const packages = getPackages();
+export default async function HealthPackagesPage() {
+  const packages = await getPackages();
   return (
     <div className="bg-canvas min-h-screen">
       <section className="bg-white border-b border-hairline py-16 md:py-20">

@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {spawn} from "node:child_process";
+import {once} from "node:events";
+import {mkdir,writeFile,readFile} from "node:fs/promises";
+import {randomUUID} from "node:crypto";
+import path from "node:path";
+import {createPhase1Environment} from "./phase1-environment.mjs";
+import {createBillingFixture,billingPreviewEmail} from "./phase6-fixture.mjs";
+test("billing HTTP roles, concurrent retries, UPI, refunds, receipt privacy and disabled provider gates",{timeout:60000},async t=>{
+ const env=createPhase1Environment();await mkdir(env.NIVARA_DEMO_DATA_DIR,{recursive:true});const file=path.join(env.NIVARA_DEMO_DATA_DIR,"nivara-demo.json");await writeFile(file,JSON.stringify(createBillingFixture()));
+ const child=spawn(process.execPath,["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port","3106"],{env,stdio:["ignore","pipe","pipe"]});let output="",spawnError;
+ for(const stream of [child.stdout,child.stderr])stream.on("data",c=>{output=(output+c).slice(-3000);});child.on("error",e=>{spawnError=e;});
+ t.after(async()=>{if(child.exitCode===null&&!spawnError){const done=once(child,"exit");child.kill();await done;}});
+ for(let n=0;!output.includes("Ready in");n++){if(spawnError)throw spawnError;assert.equal(child.exitCode,null,output);assert.ok(n<150,output);await new Promise(r=>setTimeout(r,100));}
+ const request=(route,body,cookie="")=>fetch(`http://127.0.0.1:3106${route}`,{method:body===undefined?"GET":"POST",headers:{"Content-Type":"application/json",cookie},body:body===undefined?undefined:JSON.stringify(body),redirect:"manual",signal:AbortSignal.timeout(10000)});
+ const cookies=r=>r.headers.getSetCookie().map(s=>s.split(";")[0]).join("; ");
+ const staff=cookies(await request("/api/auth/login",{email:billingPreviewEmail,password:"local-test-only"})),admin=cookies(await request("/api/auth/login",{demoRole:"admin"})),patient=cookies(await request("/api/auth/login",{demoRole:"patient"}));
+ const api="/api/reception/billing";assert.equal((await request(api)).status,401);assert.equal((await request(api,undefined,patient)).status,403);
+ const initial=await(await request(api,undefined,staff)).json(),charge=initial.charges[0];assert.equal(initial.gateway_orders.length,0);
+ const command={action:"collect",request_id:randomUUID(),charge_id:charge.id,amount_paise:50000,method:"cash",reference:"",reason:"",collection_id:null,confirmed:true};
+ assert.equal((await request(api,{...command,confirmed:false},staff)).status,400);
+ const race=await Promise.all([request(api,command,staff),request(api,command,staff)]);assert.deepEqual(race.map(r=>r.status),[200,200]);const first=await race[0].json();assert.deepEqual(await race[1].json(),first);
+ assert.equal((await request(api,{...command,amount_paise:1},staff)).status,409);
+ const upi={...command,request_id:randomUUID(),method:"upi",reference:"UPI-HTTP-6"};assert.equal((await request(api,upi,staff)).status,200);
+ assert.equal((await request(api,{...upi,request_id:randomUUID()},staff)).status,409);
+ const refund={...command,action:"refund",request_id:randomUUID(),collection_id:first.id,reference:"REFUND-HTTP-6",reason:"External refund completed",amount_paise:10000};
+ assert.equal((await request(api,refund,staff)).status,403);assert.equal((await request(api,refund,admin)).status,200);assert.equal((await request(api,refund,admin)).status,200);
+ assert.equal((await request(api,{...refund,request_id:randomUUID(),reference:"REFUND-EXCESS",amount_paise:40001},admin)).status,409);
+ const dashboard=await(await request('/admin/dashboard',undefined,admin)).text();assert.ok(dashboard.includes('Net OP collections'));assert.ok(dashboard.includes('₹900'));
+ const receipt=await request(`/reception/billing/receipts/${first.id}`,undefined,staff);assert.equal(receipt.status,200);const html=await receipt.text();assert.ok(html.includes("Synthetic Billing Patient"));assert.ok(html.includes("Collection receipt"));assert.ok(!html.includes("internal_notes"));
+ assert.equal((await request(`/reception/billing/receipts/${first.id}`,undefined,patient)).status,307);assert.equal((await request("/reception/billing",undefined,staff)).status,200);
+ for(const route of ["/api/payments/create-order","/api/payments/verify","/api/webhooks/razorpay"])assert.equal((await request(route,{amount:1,demo:true},staff)).status,503);
+ const saved=JSON.parse(await readFile(file,"utf8"));assert.equal(saved.billing_collections.length,2);assert.equal(saved.billing_refunds.length,1);assert.equal(saved.appointments[0].status,"confirmed");assert.equal(saved.appointments[0].payment_status,"pending");
+});

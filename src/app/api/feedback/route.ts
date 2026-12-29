@@ -1,3 +1,5 @@
+import { isDemoMode } from "@/backend/data/mode";
+import { updateRow, insertRow } from "@/backend/data/database";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { feedbackSchema } from "@/backend/validations";
@@ -14,6 +16,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid feedback" }, { status: 400 });
   }
 
+  if (!isDemoMode()) {
+    if (!user.patient_id) return NextResponse.json({error:"Patient account required"},{status:403});
+    const parts=user.full_name.trim().split(" ");
+    const item=await insertRow("feedback",{...parsed.data,appointment_id:parsed.data.appointment_id || null,
+      patient_id:user.patient_id,display_name:parts.length>1 ? `${parts[0][0]}. ${parts[parts.length-1]}` : parts[0],
+      status:"pending",is_verified_patient:Boolean(parsed.data.appointment_id),is_demo:false});
+    return NextResponse.json({item},{status:201});
+  }
   const res = mutateStore((store) => {
     if (parsed.data.appointment_id) {
       const dup = store.feedback.find(
@@ -57,6 +67,11 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
   const { id, status } = await req.json();
+  if (!isDemoMode()) {
+    if (!["pending","published","hidden"].includes(status)) return NextResponse.json({error:"Invalid status"},{status:400});
+    const item=await updateRow("feedback",id,{status});
+    return item ? NextResponse.json({item}) : NextResponse.json({error:"Not found"},{status:404});
+  }
   const res = mutateStore((store) => {
     const item = store.feedback.find((f) => f.id === id);
     if (!item) return null;

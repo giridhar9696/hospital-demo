@@ -13,10 +13,10 @@ export default async function DepartmentDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const dept = getDepartmentBySlug(slug);
+  const dept = await getDepartmentBySlug(slug);
   if (!dept) notFound();
 
-  const docs = getDoctors().filter((d) => d.department_id === dept.id);
+  const docs = (await getDoctors()).filter((d) => d.department_id === dept.id);
 
   return (
     <div className="bg-canvas min-h-screen">

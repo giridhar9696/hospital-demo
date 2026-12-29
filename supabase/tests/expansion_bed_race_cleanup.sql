@@ -1,0 +1,11 @@
+begin;
+select set_config('request.jwt.claim.sub','',true);
+do $$ begin if exists(select 1 from public.inpatient_episodes e where e.doctor_id='10000000-0000-4000-8000-000000000051' and (exists(select 1 from public.inpatient_care c where c.episode_id=e.id) or exists(select 1 from public.inpatient_money m where m.episode_id=e.id) or exists(select 1 from public.prescriptions p where p.episode_id=e.id) or exists(select 1 from public.lab_orders o where o.episode_id=e.id))) then raise exception 'Unexpected signed records: stop cleanup and inspect';end if;end $$;
+delete from public.inpatient_episodes where doctor_id='10000000-0000-4000-8000-000000000051';
+delete from public.hospital_beds where id='20000000-0000-4000-8000-000000000051';
+delete from private.inpatient_requests where actor_id='00000000-0000-4000-8000-000000000052';
+delete from public.doctors where id='10000000-0000-4000-8000-000000000051';
+delete from public.audit_logs where actor_id in ('00000000-0000-4000-8000-000000000051','00000000-0000-4000-8000-000000000052','00000000-0000-4000-8000-000000000053');
+delete from public.patients where profile_id in ('00000000-0000-4000-8000-000000000051','00000000-0000-4000-8000-000000000052','00000000-0000-4000-8000-000000000053');
+delete from auth.users where id in ('00000000-0000-4000-8000-000000000051','00000000-0000-4000-8000-000000000052','00000000-0000-4000-8000-000000000053');
+commit;

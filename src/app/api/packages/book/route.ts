@@ -6,7 +6,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const user = await getSessionUser();
-    const res = createPackageBookingRecord({
+    const res = await createPackageBookingRecord({
       package_id: String(body.package_id || ""),
       preferred_date: String(body.preferred_date || ""),
       patient_id: user?.patient_id,

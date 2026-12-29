@@ -7,9 +7,9 @@ import { InkBrushHeading } from "@/frontend/components/common/ink-brush-heading"
 
 export const metadata = { title: "About Nivarana Hospital" };
 
-export default function AboutPage() {
-  const settings = getSettings();
-  const doctors = getDoctors();
+export default async function AboutPage() {
+  const settings = await getSettings();
+  const doctors = await getDoctors();
 
   const values = [
     { num: "01", title: "Clinical honesty", body: "We recommend conservative care before surgery and explain diagnostic findings in plain language." },

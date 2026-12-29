@@ -6,12 +6,13 @@ import type { Appointment, AppointmentStatus } from "@/types";
 import { formatDate, formatINR, formatTime12h } from "@/lib/utils";
 import { StatusBadge } from "@/frontend/components/common/status-badge";
 
-export function AppointmentsTable({ initial }: { initial: Appointment[] }) {
+export function AppointmentsTable({ initial, allowDemoStatusChanges = false }: { initial: Appointment[]; allowDemoStatusChanges?: boolean }) {
   const router = useRouter();
   const [appointments, setAppointments] = useState<Appointment[]>(initial);
   const [filter, setFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setAppointments(initial);
@@ -47,6 +48,7 @@ export function AppointmentsTable({ initial }: { initial: Appointment[] }) {
 
   async function updateStatus(id: string, status: AppointmentStatus) {
     setBusyId(id);
+    setError("");
     try {
       const res = await fetch(`/api/appointments/${id}`, {
         method: "PATCH",
@@ -58,7 +60,12 @@ export function AppointmentsTable({ initial }: { initial: Appointment[] }) {
           prev.map((item) => (item.id === id ? { ...item, status } : item))
         );
         router.refresh();
+      } else {
+        const data = await res.json();
+        setError(data.error || "Could not update appointment.");
       }
+    } catch {
+      setError("Could not update appointment. Please try again.");
     } finally {
       setBusyId(null);
     }
@@ -66,6 +73,7 @@ export function AppointmentsTable({ initial }: { initial: Appointment[] }) {
 
   return (
     <div className="space-y-4">
+      {error && <p role="alert" className="text-red-700">{error}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <input
           type="search"
@@ -126,12 +134,11 @@ export function AppointmentsTable({ initial }: { initial: Appointment[] }) {
                     onChange={(e) => updateStatus(a.id, e.target.value as AppointmentStatus)}
                     className="h-9 px-2.5 border border-hairline-strong rounded-[4px] text-[13px] bg-white"
                   >
-                    <option value="pending">Pending</option>
-                    <option value="confirmed">Confirmed</option>
-                    <option value="completed">Completed</option>
-                    <option value="cancelled">Cancelled</option>
-                    <option value="rejected">Rejected</option>
-                    <option value="no_show">No show</option>
+                    {allowDemoStatusChanges ? ["pending","confirmed","completed","cancelled","rejected","no_show"].map((s) =>
+                      <option key={s} value={s}>{s.replaceAll("_", " ")}</option>) : <>
+                      <option value={a.status}>{a.status.replaceAll("_", " ")}</option>
+                      {["pending","confirmed"].includes(a.status) && <option value="cancelled">Cancel</option>}
+                    </>}
                   </select>
                 </td>
               </tr>

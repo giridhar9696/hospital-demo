@@ -6,6 +6,8 @@ import { getStore } from "@/backend/data/store";
 import { formatDate, formatINR, formatTime12h } from "@/lib/utils";
 import { StatusBadge } from "@/frontend/components/common/status-badge";
 import { CancelAppointmentButton } from "@/frontend/components/patient/cancel-appointment-button";
+import { onlinePaymentsEnabled } from "@/backend/payments/ledger";
+import { AppointmentPayment } from "@/frontend/components/patient/appointment-payment";
 
 export default async function PatientAppointmentDetailPage({
   params,
@@ -14,7 +16,7 @@ export default async function PatientAppointmentDetailPage({
 }) {
   const { id } = await params;
   const user = await getSessionUser();
-  const apt = getStore().appointments.find((a) => a.id === id && a.patient_id === user?.patient_id);
+  const apt = (await getStore()).appointments.find((a) => a.id === id && a.patient_id === user?.patient_id);
   if (!apt) notFound();
 
   return (
@@ -41,6 +43,7 @@ export default async function PatientAppointmentDetailPage({
           <div><dt className="text-ink-muted text-[12.5px]">Payment method</dt><dd className="font-medium text-navy capitalize">{apt.payment_method.replace(/_/g, " ")}</dd></div>
           {apt.reason && <div className="sm:col-span-2"><dt className="text-ink-muted text-[12.5px]">Reason for visit</dt><dd className="text-ink">{apt.reason}</dd></div>}
         </dl>
+        {onlinePaymentsEnabled() && apt.payment_status !== "paid" && ["confirmed","pending"].includes(apt.status) && <AppointmentPayment appointmentId={apt.id}/>}
         <div className="pt-4 border-t border-hairline">
           <h2 className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-muted mb-3">Status history</h2>
           <ul className="space-y-2 text-[13.5px]">

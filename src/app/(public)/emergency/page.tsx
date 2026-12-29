@@ -6,8 +6,8 @@ import { InkBrushHeading } from "@/frontend/components/common/ink-brush-heading"
 
 export const metadata = { title: "Emergency Information" };
 
-export default function EmergencyPage() {
-  const settings = getSettings();
+export default async function EmergencyPage() {
+  const settings = await getSettings();
   return (
     <div className="bg-canvas min-h-screen">
       <section className="bg-navy text-white py-16 md:py-24">

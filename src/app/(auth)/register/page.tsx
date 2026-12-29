@@ -10,6 +10,7 @@ export default function RegisterPage() {
   const router = useRouter();
   const [form, setForm] = useState({ full_name: "", email: "", phone: "", password: "" });
   const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
@@ -27,6 +28,7 @@ export default function RegisterPage() {
         setError(data.error || "Unable to register.");
         return;
       }
+      if (data.requires_confirmation) { setMessage("Account created. Check your email to confirm your account, then sign in."); return; }
       router.push(data.redirect);
       router.refresh();
     } catch {
@@ -47,6 +49,7 @@ export default function RegisterPage() {
         </p>
       </div>
 
+      {message && <p role="status" className="text-teal">{message}</p>}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-[13px] font-medium text-ink-strong mb-1.5" htmlFor="rg-name">Full name</label>

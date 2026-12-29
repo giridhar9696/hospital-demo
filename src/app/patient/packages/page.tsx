@@ -7,7 +7,7 @@ import { buttonVariants } from "@/frontend/components/common/button";
 
 export default async function PatientPackagesPage() {
   const user = await getSessionUser();
-  const store = getStore();
+  const store = await getStore();
   const bookings = store.package_bookings.filter((b) => b.patient_id === user?.patient_id);
 
   return (

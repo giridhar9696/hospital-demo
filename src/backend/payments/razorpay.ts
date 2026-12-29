@@ -21,7 +21,7 @@ export function verifyRazorpaySignature(
   signature: string
 ): boolean {
   const secret = process.env.RAZORPAY_KEY_SECRET;
-  if (!secret) return false;
+  if (!secret || !/^[0-9a-f]{64}$/i.test(signature)) return false;
   const expected = crypto
     .createHmac("sha256", secret)
     .update(`${orderId}|${paymentId}`)
@@ -37,7 +37,7 @@ export function verifyRazorpayWebhookSignature(
   signature: string
 ): boolean {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
-  if (!secret) return false;
+  if (!secret || !/^[0-9a-f]{64}$/i.test(signature)) return false;
   const expected = crypto
     .createHmac("sha256", secret)
     .update(rawBody)
